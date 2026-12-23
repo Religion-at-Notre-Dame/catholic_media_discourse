@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -35,6 +36,9 @@ REQUIRED_FILES = [
     "js/figures.js",
     "js/label.js",
     "js/misconceptions.js",
+    "js/i18n.js",
+    "js/i18n-es.js",
+    "js/i18n-pt.js",
     "data/data.js",
     "data/extras.js",
     "data/findings-data.js",
@@ -57,7 +61,11 @@ REQUIRED_FILES = [
     "tools/publish_personal_site.sh",
     "branding/nd-monogram.svg",
     "branding/wordmark.svg",
+    "branding/wordmark.es.svg",
+    "branding/wordmark.pt.svg",
     "branding/academic-mark.svg",
+    "branding/academic-mark.es.svg",
+    "branding/academic-mark.pt.svg",
     "branding/partners/lucy-family-institute.svg",
     "branding/partners/dac.svg",
     "branding/partners/dial-lab.png",
@@ -247,6 +255,14 @@ def main() -> int:
             err(f"{name}: missing ../js/site.js")
         elif name != "explore.html":
             ok(f"{name} site.js path")
+        if "../js/i18n.js" not in html:
+            err(f"{name}: missing ../js/i18n.js")
+        else:
+            ok(f"{name} i18n.js path")
+        if name != "present.html" and 'data-lang="es"' not in html:
+            err(f"{name}: missing language switcher")
+        elif name != "present.html":
+            ok(f"{name} language switcher")
 
     if "../data/data.js" not in pages["explore.html"]:
         err("explore.html missing ../data/data.js")
@@ -631,6 +647,9 @@ def main() -> int:
         JS / "figures.js",
         JS / "label.js",
         JS / "misconceptions.js",
+        JS / "i18n.js",
+        JS / "i18n-es.js",
+        JS / "i18n-pt.js",
         DATA / "data.js",
         DATA / "extras.js",
         DATA / "findings-data.js",
@@ -670,6 +689,33 @@ def main() -> int:
         ok("personal-site publish script")
     else:
         err("publish_personal_site.sh missing public URL")
+
+    i18n_js = (JS / "i18n.js").read_text(encoding="utf-8")
+    if "stampHref" not in i18n_js or "viz-lang" not in i18n_js:
+        err("i18n.js should persist language in the URL and localStorage")
+    else:
+        ok("i18n.js language persistence")
+    try:
+        es = load_js_assign(JS / "i18n-es.js", "VIZ_I18N")
+        pt = load_js_assign(JS / "i18n-pt.js", "VIZ_I18N")
+        if es.get("es", {}).get("Story") == "Historia" and pt.get("pt", {}).get("Story") == "História":
+            ok("i18n dictionaries translate Story")
+        else:
+            err("i18n dictionaries missing Story translation")
+    except Exception as e:
+        err(f"i18n dictionaries: {e}")
+    if 'data-lang="pt"' not in pages["misconceptions.html"]:
+        err("misconceptions.html missing Portuguese quotes")
+    else:
+        ok("misconceptions Portuguese quotes")
+    if 'id="lang-switch"' not in pages["present.html"]:
+        err("present.html missing language switcher")
+    else:
+        ok("present.html language switcher")
+    if re.search(r"(?m)^\s*\.nd-nav__sub--simple \{\s*display:\s*none;", css):
+        err("language switcher must stay visible on small screens")
+    else:
+        ok("language switcher visible on small screens")
 
     if not errors:
         print(f"\n{ok_n} checks passed · {len(warnings)} warnings · 0 errors")

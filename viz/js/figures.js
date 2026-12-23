@@ -88,11 +88,13 @@
       });
     });
     if (!rows.length) rows = G.examples || [];
-    var lang = window.__exampleLang || "all";
+    var lang = window.VizI18n ? window.VizI18n.exampleLang() : "all";
     if (lang !== "all") {
-      rows = rows.filter(function (ex) {
+      const inLang = function (ex) {
         return (ex.lang || "en") === lang;
-      });
+      };
+      rows = rows.filter(inLang);
+      if (!rows.length) rows = (G.examples || []).filter(inLang);
     }
     if (filterKey === "content" && filterVal) {
       const hit = rows.filter(function (ex) {
@@ -380,10 +382,10 @@
           '" data-ex="' +
           esc(ex.id) +
           '" tabindex="0">' +
-          '<p class="figboard-ex__lang">' +
+          '<p class="figboard-ex__lang" translate="no">' +
           esc((ex.lang || "en").toUpperCase()) +
           "</p>" +
-          "<blockquote>" +
+          '<blockquote translate="no">' +
           esc(ex.text) +
           "</blockquote>" +
           '<div class="figboard-ex__labels">' +
@@ -397,6 +399,10 @@
         );
       })
       .join("");
+  }
+
+  function quoteScopeButtons() {
+    return window.VizI18n ? window.VizI18n.scopeButtonsHtml() : "";
   }
 
   function linkLabel(panel) {
@@ -493,6 +499,8 @@
       countEl.textContent = exs.length + (exs.length === 1 ? " example" : " examples");
     }
     renderExamples(examples, exs, st.exId);
+    const scopeEl = root.querySelector("[data-quote-scope]");
+    if (scopeEl) scopeEl.innerHTML = quoteScopeButtons();
 
     root.querySelectorAll(".figboard-card, .figboard-bar").forEach(function (btn) {
       const fk = btn.getAttribute("data-filter-key");
@@ -507,6 +515,11 @@
     if (root.dataset.bound === "1") return;
     root.dataset.bound = "1";
     root.addEventListener("click", function (e) {
+      const scopeBtn = e.target.closest("[data-scope]");
+      if (scopeBtn && window.VizI18n) {
+        window.VizI18n.setQuoteScope(scopeBtn.getAttribute("data-scope"));
+        return;
+      }
       if (e.target.closest("[data-clear-filter]")) {
         const st = stateFor(root);
         st.filterKey = null;
@@ -574,7 +587,7 @@
         "<h3>Media vignettes</h3></div>" +
         '<p class="figboard-count" data-fig-count></p>' +
         "</div>" +
-        '<p class="f-note">The Examples control filters these quotes by language. It does not translate the page.</p>' +
+        '<div class="quote-scope" data-quote-scope role="group" aria-label="Quote language"></div>' +
         '<div class="figboard-examples" data-fig-examples></div>' +
         "</aside>" +
         "</div></div>";

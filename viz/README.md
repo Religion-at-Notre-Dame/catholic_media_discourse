@@ -6,7 +6,7 @@ Notre Dame–themed classroom site (multi-page, no login).
 viz/
   pages/          Story · Findings · Triage · Methods · Explore HTML
   css/            site.css
-  js/             site.js · story.js · findings.js · triage.js · figures.js
+  js/             site.js · story.js · findings.js · triage.js · figures.js · i18n.js
   data/           data.js · extras.js · findings/triage/figures-data.js · lexicon.csv · borders
   assets/figures/ Slide PNGs for interactive figures
   branding/       ND marks & partner logos
@@ -42,6 +42,8 @@ bash viz/tools/publish_personal_site.sh
 | Methods | [`pages/methods.html`](pages/methods.html) · lexicon CSV download |
 | Places / Topics / Santiago | [`pages/explore.html`](pages/explore.html)`#/places` · `#/topics` · `#/santiago` (CSV download: all / region / selected location, with `exported_at`) |
 
+**Language.** EN / ES / PT in the header translates the site. Quotes stay in the language they were published in. `?lang=es` or `?lang=pt` keeps that choice on the next page.
+
 Paper figures (tracked generators → `papers/.../figures/`, synced into `viz/assets/figures/`):
 
 ```bash
@@ -59,9 +61,10 @@ python3 viz/tools/verify_site.py
 python3 viz/tools/build_findings_data.py
 python3 viz/tools/build_triage_data.py
 python3 viz/tools/build_figures_data.py
+python3 viz/tools/i18n_build.py
 ```
 
-`check.sh` and `serve.py --build-findings` rebuild findings, triage, and figures snapshots.
+`check.sh` and `serve.py --build-findings` rebuild findings, triage, and figures snapshots. `check.sh` also rebuilds the Spanish and Portuguese dictionaries.
 
 ## Refresh map data from corpus
 

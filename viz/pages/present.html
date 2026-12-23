@@ -7,6 +7,7 @@
   <title>Play · How the Americas Hear the Church · Notre Dame</title>
   <link rel="icon" type="image/svg+xml" href="../branding/nd-monogram.svg" />
   <link rel="stylesheet" href="../css/site.css" />
+  <script src="../js/i18n.js"></script>
 </head>
 <body class="mode-present">
 <main id="present">
@@ -29,6 +30,11 @@
     <span class="reel-jumps" id="reel-jumps"></span>
     <button type="button" id="reel-pause">Pause</button>
     <button type="button" id="reel-again" hidden>Play again</button>
+    <div class="nav-langs" id="lang-switch" role="group" aria-label="Site language">
+      <button type="button" data-lang="en" title="English" translate="no">EN</button>
+      <button type="button" data-lang="es" title="Español" translate="no">ES</button>
+      <button type="button" data-lang="pt" title="Português" translate="no">PT</button>
+    </div>
     <a class="reel-exit" id="reel-pages-btn" href="index.html">Site</a>
   </div>
 </main>
@@ -207,7 +213,7 @@
     markJumps();
     if (keep && doc()) { afterLoad(scene, token); return; }
     frame.onload = function () { afterLoad(scene, token); };
-    frame.src = scene.src;
+    frame.src = window.VizI18n && window.VizI18n.stampHref ? window.VizI18n.stampHref(scene.src) : scene.src;
   }
   pauseBtn.addEventListener("click", function () {
     paused = !paused;
@@ -219,6 +225,9 @@
     } else arm(remain, !(scenes[i].full || scenes[i].to));
   });
   againBtn.addEventListener("click", function () { go(0); });
+  document.addEventListener("viz:lang", function () {
+    frame.src = window.VizI18n && window.VizI18n.stampHref ? window.VizI18n.stampHref(scenes[i].src) : scenes[i].src;
+  });
   document.getElementById("reel-pages-btn").addEventListener("click", function (e) {
     e.preventDefault();
     menu.hidden = !menu.hidden;

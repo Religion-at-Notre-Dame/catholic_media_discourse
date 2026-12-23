@@ -10,13 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/site.css" />
+  <script src="../js/i18n.js"></script>
 </head>
 <body class="mode-methods">
   <header class="nd-nav" role="banner">
     <div class="nd-nav__top">
       <a class="nd-nav__brand" href="index.html" aria-label="University of Notre Dame: home">
         <img class="nd-nav__mark" src="../branding/nd-monogram.svg" alt="" width="36" height="36" />
-        <img class="nd-nav__wordmark" src="../branding/wordmark.svg" alt="University of Notre Dame" />
+        <img class="nd-nav__wordmark" data-i18n-logo src="../branding/wordmark.svg" alt="University of Notre Dame" />
         <span class="nd-nav__site">How the Americas Hear the Church</span>
       </a>
       <nav class="nd-nav__pages" aria-label="Primary">
@@ -31,12 +32,11 @@
       </nav>
     </div>
     <div class="nd-nav__sub nd-nav__sub--simple">
-      <div class="nav-langs" id="lang-switch" title="Filters example quotes. Does not translate this page.">
-        <span>Examples</span>
-        <button type="button" data-lang="all">All</button>
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="es">ES</button>
-        <button type="button" data-lang="pt">PT</button>
+      <div class="nav-langs" id="lang-switch" role="group" aria-label="Site language">
+        <span>Language</span>
+        <button type="button" data-lang="en" title="English" translate="no">EN</button>
+        <button type="button" data-lang="es" title="Español" translate="no">ES</button>
+        <button type="button" data-lang="pt" title="Português" translate="no">PT</button>
       </div>
       <nav class="classroom-sub" aria-label="Classroom">
         <a href="misconceptions.html" id="nav-misconceptions" class="is-active">Misconceptions</a>
@@ -58,9 +58,22 @@
   </header>
 
   <div class="mis-wrap">
+    <div id="mis-measured">
+    <div class="data-lang" id="mis-data-lang">
+      <div class="data-lang__row" role="group" aria-label="Excerpts counted">
+        <span class="data-lang__label">Excerpts counted</span>
+        <button type="button" class="is-on" data-data-lang="all" aria-pressed="true">All languages</button>
+        <button type="button" data-data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-data-lang="es" aria-pressed="false">Spanish</button>
+        <button type="button" data-data-lang="pt" aria-pressed="false">Portuguese</button>
+      </div>
+      <p class="data-lang__status" id="mis-data-status" aria-live="polite"></p>
+    </div>
+    <p class="mis-note">This changes which excerpts the charts count. To read the page in another language, use the Language buttons at the top.</p>
     <section id="mis-sources" aria-label="Misunderstanding by source">
       <p class="kicker">Measured · outlet contrasts</p>
-      <h2>At paragraph level, news is higher than television, YouTube, and radio.</h2>
+      <h2 data-when="all">At paragraph level, news is higher than television, YouTube, and radio.</h2>
+      <h2 data-when="one" hidden>Misunderstanding flag by outlet</h2>
       <div id="mis-source-bars"></div>
       <p id="mis-source-note" class="mis-note"></p>
       <h2>Same test after grouping outlet and day</h2>
@@ -88,59 +101,80 @@
     </section>
     <section id="mis-by-type" aria-label="Misunderstanding rate by content type">
       <p class="kicker">Where the flag is more common</p>
-      <h2>Doctrine and moral teaching carry it most often</h2>
-      <p class="mis-note">Each bar is the share of that content type also marked misunderstanding. Institutional news is common in the corpus and rarely flagged. Doctrine is uncommon and flagged much more often.</p>
+      <h2 data-when="all">Doctrine and moral teaching carry it most often</h2>
+      <h2 data-when="one" hidden>How often each type is flagged</h2>
+      <p class="mis-note" data-when="all">Each bar is the share of that content type also marked misunderstanding. Institutional news is common in the corpus and rarely flagged. Doctrine is uncommon and flagged much more often.</p>
+      <p class="mis-note" data-when="one" hidden>Each bar is the share of that content type also marked misunderstanding, counting only the language chosen above.</p>
       <div id="mis-by-type-bars"></div>
     </section>
     <section id="mis-company" aria-label="What travels with misunderstanding">
       <p class="kicker">Same excerpt</p>
-      <h2>The flag rides with doctrine, ethics, and opinion</h2>
+      <h2 data-when="all">The flag rides with doctrine, ethics, and opinion</h2>
+      <h2 data-when="one" hidden>Labels that appear with the flag</h2>
       <div id="mis-company-bars"></div>
       <p class="mis-note" id="mis-company-caption">Lift is how often two labels share an excerpt compared with chance. It is not a percent of the corpus.</p>
     </section>
+    </div>
     <div class="mis-legend" aria-label="Severity key">
       <button type="button" class="sev sev--all is-on" data-sev="all">All</button>
       <button type="button" class="sev sev--partial" data-sev="partial">Partial or misleading</button>
       <button type="button" class="sev sev--clear" data-sev="clear">Clearly inaccurate</button>
+      <span class="quote-scope" data-quote-scope role="group" aria-label="Quote language"></span>
     </div>
     <p class="mis-note">Each quotation is a de-identified excerpt from the labeled set. The badge is the model’s accuracy score, rounded. Names and places were already redacted in the corpus.</p>
+    <p class="mis-note mis-empty" id="mis-empty" hidden></p>
     <div class="mis-grid" id="mis-examples">
       <article class="mis-card">
         <h2>Doctrine and sacraments</h2>
         <p class="mis-note">Creed, Mass, and what the Church holds.</p>
-        <div class="mis-item">
+        <div class="mis-item" data-lang="en">
           <span class="sev sev--partial">Partial or misleading</span>
-          <p class="quote">“The ‘semi’ is because Roman Catholic theology also centers on grace, but sees grace as a substance working renewal in the justified person.”</p>
+          <p class="quote" translate="no">“The ‘semi’ is because Roman Catholic theology also centers on grace, but sees grace as a substance working renewal in the justified person.”</p>
           <p>News · score 2 · doctrine and misunderstanding.</p>
         </div>
-        <div class="mis-item">
+        <div class="mis-item" data-lang="en">
           <span class="sev sev--clear">Clearly inaccurate</span>
-          <p class="quote">“Catholics and Orthodox Christians believe when a priest consecrates the red and wine, they cease to exist.”</p>
+          <p class="quote" translate="no">“Catholics and Orthodox Christians believe when a priest consecrates the red and wine, they cease to exist.”</p>
           <p>YouTube · score 1.67 · doctrine and misunderstanding.</p>
+        </div>
+        <div class="mis-item" data-lang="es">
+          <span class="sev sev--clear">Clearly inaccurate</span>
+          <p class="quote" translate="no">“El concilio de Nicea generó el nacimiento de la iglesia católica hace 1700 años. #iglesiacatólica #historia #cultura.”</p>
+          <p>YouTube · score 1.45 · misunderstanding.</p>
+        </div>
+        <div class="mis-item" data-lang="es">
+          <span class="sev sev--clear">Clearly inaccurate</span>
+          <p class="quote" translate="no">“"El Papa León XIV Prohíbe 12 Dogmas y Provoca una Tormenta en la Iglesia" ¿Es verdad?”</p>
+          <p>YouTube · score 0.97 · doctrine and misunderstanding.</p>
         </div>
       </article>
 
       <article class="mis-card">
         <h2>Devotion and popular piety</h2>
         <p class="mis-note">Saints, Mary, and devotional practice.</p>
-        <div class="mis-item">
+        <div class="mis-item" data-lang="en">
           <span class="sev sev--clear">Clearly inaccurate</span>
-          <p class="quote">“And many of them are surprised to find it a short leap from [LOCATION], Catholic saint, to Bride the folkloric [ORGANIZATION].”</p>
+          <p class="quote" translate="no">“And many of them are surprised to find it a short leap from [LOCATION], Catholic saint, to Bride the folkloric [ORGANIZATION].”</p>
           <p>News · score 0.87 · devotion and misunderstanding.</p>
+        </div>
+        <div class="mis-item" data-lang="pt">
+          <span class="sev sev--partial">Partial or misleading</span>
+          <p class="quote" translate="no">“…irmãos gêmeos, morreram por [ORGANIZATION] que foram [ORGANIZATION] santidade é atribuída [PERSON] exercido a medicina sem cobrar por isso, devotados à fé.”</p>
+          <p>Radio · score 1.65 · devotion. The labeled Portuguese set has no misunderstanding flag.</p>
         </div>
       </article>
 
       <article class="mis-card">
         <h2>Moral teaching</h2>
         <p class="mis-note">What the excerpt presents as a moral claim.</p>
-        <div class="mis-item">
+        <div class="mis-item" data-lang="en">
           <span class="sev sev--partial">Partial or misleading</span>
-          <p class="quote">“The Vatican is in support of the traditional family. They don’t want to see same-sex unions being able to adopt and have children.”</p>
+          <p class="quote" translate="no">“The Vatican is in support of the traditional family. They don’t want to see same-sex unions being able to adopt and have children.”</p>
           <p>Television · score 2.43 · migration, moral teaching, and misunderstanding.</p>
         </div>
-        <div class="mis-item">
+        <div class="mis-item" data-lang="en">
           <span class="sev sev--clear">Clearly inaccurate</span>
-          <p class="quote">“Pope [PERSON] says that just because [ORGANIZATION] bans artificial contraceptives, it does not mean Catholics have to ‘breed like rabbits.’”</p>
+          <p class="quote" translate="no">“Pope [PERSON] says that just because [ORGANIZATION] bans artificial contraceptives, it does not mean Catholics have to ‘breed like rabbits.’”</p>
           <p>News · score 1.77 · moral teaching and misunderstanding.</p>
         </div>
       </article>
@@ -148,14 +182,14 @@
       <article class="mis-card">
         <h2>Papal documents</h2>
         <p class="mis-note">A named encyclical in the excerpt.</p>
-        <div class="mis-item">
+        <div class="mis-item" data-lang="en">
           <span class="sev sev--partial">Partial or misleading</span>
-          <p class="quote">“‘Laudato Si'’ is ‘not just a teaching document, but it’s a dialogue document.’”</p>
+          <p class="quote" translate="no">“‘Laudato Si'’ is ‘not just a teaching document, but it’s a dialogue document.’”</p>
           <p>News · score 2.5 · Catholic social teaching.</p>
         </div>
-        <div class="mis-item">
+        <div class="mis-item" data-lang="en">
           <span class="sev sev--clear">Clearly inaccurate</span>
-          <p class="quote">“‘Pope [PERSON] could not be more strong on jobs,’ said [PERSON], who referred to the pope’s [DATE] encyclical ‘Laudato Si’, on Care for Our Common Home.’”</p>
+          <p class="quote" translate="no">“‘Pope [PERSON] could not be more strong on jobs,’ said [PERSON], who referred to the pope’s [DATE] encyclical ‘Laudato Si’, on Care for Our Common Home.’”</p>
           <p>News · score 1.17 · Catholic social teaching.</p>
         </div>
       </article>
@@ -163,10 +197,15 @@
       <article class="mis-card">
         <h2>Public controversy</h2>
         <p class="mis-note">A policy or family-politics frame.</p>
-        <div class="mis-item">
+        <div class="mis-item" data-lang="en">
           <span class="sev sev--clear">Clearly inaccurate</span>
-          <p class="quote">“[PERSON] is trying to get [ORGANIZATION] to loosen up and be more accepting of non-traditional family lifestyles that includes catholics who are gay, divorced or in straight domestic partnerships.”</p>
+          <p class="quote" translate="no">“[PERSON] is trying to get [ORGANIZATION] to loosen up and be more accepting of non-traditional family lifestyles that includes catholics who are gay, divorced or in straight domestic partnerships.”</p>
           <p>Television · score 1.12 · moral teaching and misunderstanding.</p>
+        </div>
+        <div class="mis-item" data-lang="es">
+          <span class="sev sev--clear">Clearly inaccurate</span>
+          <p class="quote" translate="no">“La Conferencia Episcopal Argentina Es Enemiga Del Papa Francisco" [ORGANIZATION] - programa con [ORGANIZATION]”</p>
+          <p>Radio · score 0.68 · misunderstanding.</p>
         </div>
       </article>
     </div>

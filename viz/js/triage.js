@@ -471,7 +471,7 @@
       .append("text")
       .text(function (d) {
         const lab = d.label || "";
-        return lab.length > 22 ? lab.slice(0, 20) + "…" : lab;
+        return lab.length > 28 ? lab.slice(0, 26) + "…" : lab;
       })
       .attr("x", function (d) {
         if (mode !== "place_x_type") return 11;

@@ -1,0 +1,68 @@
+{
+ "Excerpts counted": [
+  "misconceptions.html"
+ ],
+ "This changes which excerpts the charts count. To read the page in another language, use the Language buttons at the top.": [
+  "misconceptions.html"
+ ],
+ "Counting all {#} labeled excerpts.": [
+  "misconceptions.html"
+ ],
+ "Counting {#} English excerpts.": [
+  "misconceptions.html"
+ ],
+ "Counting {#} Spanish excerpts.": [
+  "misconceptions.html"
+ ],
+ "Only {#} Portuguese excerpts are labeled. That is too few for rates, so the charts show counts.": [
+  "misconceptions.html"
+ ],
+ "too few": [
+  "misconceptions.html"
+ ],
+ "Misunderstanding flag by outlet": [
+  "misconceptions.html"
+ ],
+ "How often each type is flagged": [
+  "misconceptions.html"
+ ],
+ "Labels that appear with the flag": [
+  "misconceptions.html"
+ ],
+ "Each bar is the share of that content type also marked misunderstanding, counting only the language chosen above.": [
+  "misconceptions.html"
+ ],
+ "{#} paragraphs become {#} outlet-day groups. The outlet tests on this page were run on all languages together, not on this language alone.": [
+  "misconceptions.html"
+ ],
+ "These are paragraph rates for one language, without a significance test. The flag marks a passage for educator review. It is not a theologian’s verdict.": [
+  "misconceptions.html"
+ ],
+ "No excerpt in this language carries the misunderstanding flag.": [
+  "misconceptions.html"
+ ],
+ "n={#}": [
+  "misconceptions.html"
+ ],
+ "Opinion Editorial": [
+  "misconceptions.html"
+ ],
+ "Lucy Family Institute for Data & Society": [
+  "footer.html"
+ ],
+ "Data, AI, and Computing Initiative": [
+  "footer.html"
+ ],
+ "DIAL Lab": [
+  "footer.html"
+ ],
+ "Data, Inference, Analysis and Learning Lab (DIAL)": [
+  "footer.html"
+ ],
+ "de Nicola Center for Ethics and Culture": [
+  "footer.html"
+ ],
+ "Search teachings in English, Spanish, or Portuguese": [
+  "explore.html"
+ ]
+}

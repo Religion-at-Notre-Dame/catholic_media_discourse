@@ -1,31 +1,90 @@
 (function () {
-  var ITEMS = [
-    {
-      kicker: "1 of 3 · news · score 1.77",
-      text: "Pope [PERSON] says that just because [ORGANIZATION] bans artificial contraceptives, it does not mean Catholics have to \"breed like rabbits.\"",
-      content: ["moral_ethics", "misunderstanding"],
-      discourse: ["factual_claim", "news_report"],
-      accuracy: "2",
-      accuracyName: "partial or misleading (nearest to 1.77)"
-    },
-    {
-      kicker: "2 of 3 · news · score 3.28",
-      text: "In his encyclical, \"Laudato Si', on Care for Our Common Home,\" the pope said that human life depends on the well-being of the planet.",
-      content: ["cst_papal"],
-      discourse: ["factual_claim", "news_report"],
-      accuracy: "3",
-      accuracyName: "broadly accurate (nearest to 3.28)"
-    },
-    {
-      kicker: "3 of 3 · news · score 0.35",
-      text: "She said the archdiocese assured her that the priest, [PERSON], would never be a pastor or counsel women again.",
-      content: ["institutional_news"],
-      discourse: ["factual_claim", "news_report"],
-      accuracy: "0",
-      accuracyName: "cannot assess (nearest to 0.35)"
-    }
-  ];
+  var ITEMS_BY_LANG = {
+    en: [
+      {
+        source: "news",
+        score: "1.77",
+        text: "Pope [PERSON] says that just because [ORGANIZATION] bans artificial contraceptives, it does not mean Catholics have to \"breed like rabbits.\"",
+        content: ["moral_ethics", "misunderstanding"],
+        discourse: ["factual_claim", "news_report"],
+        accuracy: "2"
+      },
+      {
+        source: "news",
+        score: "3.28",
+        text: "In his encyclical, \"Laudato Si', on Care for Our Common Home,\" the pope said that human life depends on the well-being of the planet.",
+        content: ["cst_papal"],
+        discourse: ["factual_claim", "news_report"],
+        accuracy: "3"
+      },
+      {
+        source: "news",
+        score: "0.35",
+        text: "She said the archdiocese assured her that the priest, [PERSON], would never be a pastor or counsel women again.",
+        content: ["institutional_news"],
+        discourse: ["factual_claim", "news_report"],
+        accuracy: "0"
+      }
+    ],
+    es: [
+      {
+        source: "YouTube",
+        score: "3.4",
+        text: "Los 7 sacramentos son, bautismo, confirmación, eucaristía, reconciliación o penitencia, unción de los enfermos, orden sacerdotal…",
+        content: ["doctrine_sacrament", "other_unclear"],
+        discourse: ["doctrinal_claim", "factual_claim"],
+        accuracy: "3"
+      },
+      {
+        source: "YouTube",
+        score: "1.45",
+        text: "El concilio de Nicea generó el nacimiento de la iglesia católica hace 1700 años. #iglesiacatólica #historia #cultura.",
+        content: ["misunderstanding"],
+        discourse: ["factual_claim", "other_mixed"],
+        accuracy: "1"
+      },
+      {
+        source: "YouTube",
+        score: "0.29",
+        text: "El papa León XIV fue recibido con entusiasmo en el [LOCATION], el país con el mayor porcentaje de cristianos en Medio Oriente.",
+        content: ["institutional_news"],
+        discourse: ["factual_claim", "news_report"],
+        accuracy: "0"
+      }
+    ],
+    pt: [
+      {
+        source: "radio",
+        score: "1.65",
+        text: "…irmãos gêmeos, morreram por [ORGANIZATION] que foram [ORGANIZATION] santidade é atribuída [PERSON] exercido a medicina sem cobrar por isso, devotados à fé.",
+        content: ["devotion_piety"],
+        discourse: ["factual_claim", "other_mixed"],
+        accuracy: "2"
+      },
+      {
+        source: "radio",
+        score: "0.34",
+        text: "Neste último episódio da serie [ORGANIZATION] conversamos com o jornalista, escritor e frade dominicano [PERSON] para tratar da resistência que [ORGANIZATION] com os zelotes contra o imperio romano…",
+        content: ["migration_politics"],
+        discourse: ["advocacy", "factual_claim", "other_mixed"],
+        accuracy: "0"
+      },
+      {
+        source: "news",
+        score: "0.07",
+        text: "Críticas exageradas são comuns na política americana, habituada ao vale tudo. Há pouco, alguém relembrou que na campanha de 1800 Thomas Jefferson afirmou que o presidente John Adams era hermafrodita.",
+        content: ["other_unclear"],
+        discourse: ["factual_claim", "opinion_editorial"],
+        accuracy: "0"
+      }
+    ]
+  };
+  var itemLang = "en";
   var itemIndex = 0;
+
+  function items() {
+    return ITEMS_BY_LANG[itemLang] || ITEMS_BY_LANG.en;
+  }
 
   var CONTENT = [
     ["doctrine_sacrament", "Doctrine / sacramental teaching", "Creed, sacraments, liturgy, or magisterial doctrine presented as teaching."],
@@ -58,7 +117,16 @@
   ];
 
   function gold() {
-    return ITEMS[itemIndex];
+    return items()[itemIndex] || items()[0];
+  }
+
+  function kickerFor(g) {
+    return (itemIndex + 1) + " of " + items().length + " · " + g.source + " · score " + g.score;
+  }
+
+  function accuracyName(g) {
+    var row = ACCURACY.filter(function (r) { return r[0] === g.accuracy; })[0];
+    return (row ? row[1] : g.accuracy) + " (nearest to " + g.score + ")";
   }
 
   var picked = { content: {}, discourse: {}, accuracy: "" };
@@ -129,7 +197,7 @@
     var result = document.getElementById("label-result");
     var kicker = document.querySelector(".post-card__kicker");
     var post = document.getElementById("label-post");
-    if (kicker) kicker.textContent = g.kicker;
+    if (kicker) kicker.textContent = kickerFor(g);
     if (post) post.textContent = g.text;
     var any = picked.accuracy || Object.keys(picked.content).length || Object.keys(picked.discourse).length;
     check.hidden = revealed;
@@ -161,9 +229,11 @@
       (contentExtra ? " · <strong>" + contentExtra + "</strong> extra" : "") + ".</p>" +
       "<p>Discourse: <strong>" + discourseHits + "</strong> of " + g.discourse.length +
       (discourseExtra ? " · <strong>" + discourseExtra + "</strong> extra" : "") + ".</p>" +
-      "<p>Accuracy: <strong>" + (accOk ? "matched" : "not matched") +
-      "</strong>. Answer key is " + g.accuracyName + ".</p>" +
-      "<p>Answer key: " + names.join(" · ") + ".</p>";
+      "<p>Accuracy: <strong>" + (accOk ? "matched" : "not matched") + "</strong>.</p>" +
+      "<p>Answer key accuracy: " + accuracyName(g) + ".</p>" +
+      "<p>Answer key labels:</p><ul class=\"label-key\">" +
+      names.map(function (n) { return "<li>" + n + "</li>"; }).join("") +
+      "</ul>";
   }
 
   function boot() {
@@ -183,11 +253,24 @@
       paint();
     });
     document.getElementById("label-next").addEventListener("click", function () {
-      itemIndex = (itemIndex + 1) % ITEMS.length;
+      itemIndex = (itemIndex + 1) % items().length;
       picked = { content: {}, discourse: {}, accuracy: "" };
       revealed = false;
       paint();
     });
+    syncLang();
+    document.addEventListener("viz:lang", syncLang);
+  }
+
+  function syncLang() {
+    var next = (window.VizI18n && window.VizI18n.lang) || "en";
+    if (!ITEMS_BY_LANG[next]) next = "en";
+    if (next !== itemLang) {
+      itemLang = next;
+      itemIndex = 0;
+      picked = { content: {}, discourse: {}, accuracy: "" };
+      revealed = false;
+    }
     paint();
   }
 

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <link rel="stylesheet" href="../css/site.css" />
+  <script src="../js/i18n.js"></script>
   
 </head>
 <body class="mode-explore view-places">
@@ -20,7 +21,7 @@
     <div class="nd-nav__top">
       <a class="nd-nav__brand" href="index.html" aria-label="University of Notre Dame: home">
         <img class="nd-nav__mark" src="../branding/nd-monogram.svg" alt="" width="36" height="36" />
-        <img class="nd-nav__wordmark" src="../branding/wordmark.svg" alt="University of Notre Dame" />
+        <img class="nd-nav__wordmark" data-i18n-logo src="../branding/wordmark.svg" alt="University of Notre Dame" />
         <span class="nd-nav__site">How the Americas Hear the Church</span>
       </a>
       <nav class="nd-nav__pages" aria-label="Primary">
@@ -42,12 +43,12 @@
         <button type="button" class="search-clear" id="search-clear" aria-label="Clear topic">×</button>
         <div class="search-menu" id="search-menu" role="listbox"></div>
       </div>
-      <div class="nav-langs" id="nav-langs" role="group" aria-label="Interface language">
-        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true"><b>EN</b> English</button>
+      <div class="nav-langs" id="nav-langs" role="group" aria-label="Site language">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" translate="no"><b>EN</b> English</button>
         <span aria-hidden="true">·</span>
-        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false"><b>ES</b> Spanish</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" translate="no"><b>ES</b> Español</button>
         <span aria-hidden="true">·</span>
-        <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false"><b>PT</b> Portuguese</button>
+        <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false" translate="no"><b>PT</b> Português</button>
       </div>
       <div class="nav-qap" id="qap"></div>
     </div>
@@ -188,7 +189,7 @@
         cultural_context: "Culture",
         formation: "Formation",
       };
-      let uiLang = "en";
+      let uiLang = (window.VizI18n && window.VizI18n.lang) || "en";
       const GROUP_I18N = {
         en: { theology: "Theology", core_mission: "Mission", cultural_context: "Culture", formation: "Formation" },
         es: { theology: "Teología", core_mission: "Misión", cultural_context: "Cultura", formation: "Formación" },
@@ -1247,10 +1248,10 @@
         el.innerHTML =
           '<p class="pill">compare · per 1k lexicon hits</p>' +
           '<label class="hint">Pair <select id="compare-pair">' + pairOpts + '</select></label>' +
-          "<h2>" + esc(pair.a.name) + " vs " + esc(pair.b.name) + "</h2>" +
+          "<h2><span>" + esc(pair.a.name) + "</span> vs <span>" + esc(pair.b.name) + "</span></h2>" +
           '<div class="statrow">' +
-          '<div class="stat"><b>' + fmt(pair.a.n) + "</b><span>" + esc(pair.a.name) + " rows</span></div>" +
-          '<div class="stat"><b>' + fmt(pair.b.n) + "</b><span>" + esc(pair.b.name) + " rows</span></div>" +
+          '<div class="stat"><b>' + fmt(pair.a.n) + "</b><span>" + esc(pair.a.name) + " · rows</span></div>" +
+          '<div class="stat"><b>' + fmt(pair.b.n) + "</b><span>" + esc(pair.b.name) + " · rows</span></div>" +
           "</div>" +
           themes.map((t) => {
             const d = pair.delta_per_1k[t];
@@ -1258,9 +1259,9 @@
             return '<div class="edge"><span><b>' + esc((X.themeLabels && X.themeLabels[t]) || t) + "</b></span><span>" + sign + d.toFixed(1) + "/1k Δ</span></div>";
           }).join("") +
           (topTheme ? '<p class="hint" style="margin-top:8px">Exemplars: <b>' + esc((X.themeLabels && X.themeLabels[topTheme]) || topTheme) + '</b></p>' +
-            (exA[0] ? '<p class="hint"><em>' + esc(pair.a.name) + ':</em> ' + esc(exA[0].text) + '</p>' : '') +
-            (exB[0] ? '<p class="hint"><em>' + esc(pair.b.name) + ':</em> ' + esc(exB[0].text) + '</p>' : '') : '') +
-          '<p class="hint">Positive Δ means ' + esc(pair.a.name) + ' over-indexes vs ' + esc(pair.b.name) + '. Classroom overlay, not causal.</p>';
+            (exA[0] ? '<p class="hint"><em>' + esc(pair.a.name) + '</em>: <span translate="no">' + esc(exA[0].text) + '</span></p>' : '') +
+            (exB[0] ? '<p class="hint"><em>' + esc(pair.b.name) + '</em>: <span translate="no">' + esc(exB[0].text) + '</span></p>' : '') : '') +
+          '<p class="hint">Positive Δ means <span>' + esc(pair.a.name) + '</span> over-indexes vs <span>' + esc(pair.b.name) + '</span>. Classroom overlay, not causal.</p>';
         const sel = document.getElementById("compare-pair");
         if (sel) sel.onchange = () => { compareIdx = parseInt(sel.value, 10) || 0; renderComparePanel(); drawPlaces(); };
         drawPlaces();
@@ -1369,7 +1370,7 @@
       function downloadGeoExport(opts) {
         const rows = collectGeoRows(opts);
         if (!rows.length) {
-          alert("No rows for this filter.");
+          alert(window.VizI18n ? window.VizI18n.t("No rows for this filter.") : "No rows for this filter.");
           return;
         }
         const stamp = stampFile();
@@ -1558,7 +1559,7 @@
         el.innerHTML =
           '<p class="pill">' + esc(p.kind) + " · " + esc(p.country || "") + " · n=" + fmt(p.n) + "</p>" +
           "<h2>" + esc(title) + (fips === "CI" ? ' <span class="host">· RISE host</span>' : "") + "</h2>" +
-          (mapped.length ? '<p class="hint">Map predicts: ' + esc(mapped.join(", ")) + "</p>" : "") +
+          (mapped.length ? '<p class="hint">Map predicts: ' + mapped.map((m) => "<span>" + esc(m) + "</span>").join(", ") + "</p>" : "") +
           (themeRows.length
             ? '<p class="pill" style="margin-top:8px">theme rates (extras)</p>' +
               themeRows.map(([t, v]) => '<div class="edge"><span><b>' + esc((X.themeLabels && X.themeLabels[t]) || t) + "</b></span><span>" + v + "/1k</span></div>").join("")
@@ -1575,7 +1576,7 @@
             ? '<p class="pill" style="margin-top:8px">anonymized exemplar</p>' +
               exKeys.map((k) => {
                 const ex = (extra.exemplars[k] || [])[0];
-                return ex ? '<p class="hint" style="font-style:italic">“' + esc(ex.text) + '”</p>' : "";
+                return ex ? '<p class="hint" style="font-style:italic" translate="no">“' + esc(ex.text) + '”</p>' : "";
               }).join("")
             : "") +
           downloadButtonsHtml("selection") +
@@ -2024,7 +2025,7 @@
           const top = strong[0];
           const oid = top.source === d.id ? top.target : top.source;
           const other = themeById[oid];
-          note += " · " + t("strongestPartner") + ": " + esc(other ? shortLabel(other, 28) : oid) + " (" + top.lift + "×)";
+          note += " · " + t("strongestPartner") + ": <span>" + esc(other ? shortLabel(other, 28) : oid) + "</span> (" + top.lift + "×)";
         }
         tip.hidden = false;
         tip.innerHTML = "<b>" + esc(shortLabel(d, 40)) + "</b><span>" + note + "</span>";
@@ -2857,15 +2858,12 @@
       document.getElementById("btn-tclear").onclick = () => {
         resetTopicFilters();
       };
-      const navLangs = document.getElementById("nav-langs");
-      if (navLangs) {
-        navLangs.addEventListener("click", (ev) => {
-          const btn = ev.target.closest("button[data-lang]");
-          if (!btn || btn.dataset.lang === uiLang) return;
-          uiLang = btn.dataset.lang;
-          applyTopicsLocale();
-        });
-      }
+      document.addEventListener("viz:lang", (ev) => {
+        const next = ev.detail && ev.detail.lang;
+        if (!next || next === uiLang) return;
+        uiLang = next;
+        applyTopicsLocale();
+      });
       applyTopicsLocale();
       [...document.getElementById("topic-layout").querySelectorAll("button")].forEach((b) => {
         b.classList.toggle("active", b.dataset.layout === topicLayout);
@@ -2951,6 +2949,7 @@
             booted = true;
           }
           if (tip) tip.hidden = true;
+          if (window.VizI18n) window.VizI18n.apply();
         }).catch(function (err) {
           if (tip) tip.textContent = "Could not load map data. Refresh and try again.";
           tip && (tip.hidden = false);

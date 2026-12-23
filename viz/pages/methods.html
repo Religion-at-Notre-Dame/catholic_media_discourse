@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet" />
   
   <link rel="stylesheet" href="../css/site.css" />
+  <script src="../js/i18n.js"></script>
   
 </head>
 <body class="mode-methods">
@@ -19,7 +20,7 @@
     <div class="nd-nav__top">
       <a class="nd-nav__brand" href="index.html" aria-label="University of Notre Dame: home">
         <img class="nd-nav__mark" src="../branding/nd-monogram.svg" alt="" width="36" height="36" />
-        <img class="nd-nav__wordmark" src="../branding/wordmark.svg" alt="University of Notre Dame" />
+        <img class="nd-nav__wordmark" data-i18n-logo src="../branding/wordmark.svg" alt="University of Notre Dame" />
         <span class="nd-nav__site">How the Americas Hear the Church</span>
       </a>
       <nav class="nd-nav__pages" aria-label="Primary">
@@ -34,12 +35,11 @@
       </nav>
     </div>
     <div class="nd-nav__sub nd-nav__sub--simple">
-      <div class="nav-langs" id="lang-switch" title="Filters example quotes. Does not translate this page.">
-        <span>Examples</span>
-        <button type="button" data-lang="all">All</button>
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="es">ES</button>
-        <button type="button" data-lang="pt">PT</button>
+      <div class="nav-langs" id="lang-switch" role="group" aria-label="Site language">
+        <span>Language</span>
+        <button type="button" data-lang="en" title="English" translate="no">EN</button>
+        <button type="button" data-lang="es" title="Español" translate="no">ES</button>
+        <button type="button" data-lang="pt" title="Português" translate="no">PT</button>
       </div>
     </div>
   </header>

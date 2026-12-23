@@ -1,0 +1,527 @@
+{
+ "Accuracy: <0>not matched</0>.": [
+  "probe"
+ ],
+ "Accuracy: <0>matched</0>.": [
+  "probe"
+ ],
+ "Content: <0>{#}</0> of {#}.": [
+  "probe"
+ ],
+ "Discourse: <0>{#}</0> of {#}.": [
+  "probe"
+ ],
+ "Answer key accuracy: Accurate and clear (nearest to {#}).": [
+  "probe"
+ ],
+ "Answer key accuracy: Broadly accurate (nearest to {#}).": [
+  "probe"
+ ],
+ "Answer key accuracy: Cannot assess (nearest to {#}).": [
+  "probe"
+ ],
+ "Answer key accuracy: Clearly inaccurate (nearest to {#}).": [
+  "probe"
+ ],
+ "Answer key accuracy: Partial or misleading (nearest to {#}).": [
+  "probe"
+ ],
+ "Answer key labels:": [
+  "probe"
+ ],
+ "Doctrine / sacramental teaching": [
+  "probe"
+ ],
+ "Misunderstanding / partial truth": [
+  "probe"
+ ],
+ "Moral teaching / ethics": [
+  "probe"
+ ],
+ "News reporting": [
+  "probe"
+ ],
+ "Interview": [
+  "probe"
+ ],
+ "misunderstanding": [
+  "probe"
+ ],
+ "factual claim": [
+  "probe"
+ ],
+ "news report": [
+  "probe"
+ ],
+ "opinion editorial": [
+  "probe"
+ ],
+ "advocacy": [
+  "probe"
+ ],
+ "interview dialogue": [
+  "probe"
+ ],
+ "question": [
+  "probe"
+ ],
+ "homily devotional": [
+  "probe"
+ ],
+ "doctrinal claim": [
+  "probe"
+ ],
+ "Homily Devotional": [
+  "probe"
+ ],
+ "Unclear": [
+  "probe"
+ ],
+ "Not clearly stronger than chance": [
+  "probe"
+ ],
+ "No clear contrasts in this sample yet.": [
+  "probe"
+ ],
+ "<0></0> elevates <1></1> about <2></2> vs the rest of geolocated news in this sample.": [
+  "probe"
+ ],
+ "<0></0> and <1></1> appear together about <2></2> more than chance.": [
+  "probe"
+ ],
+ "<0></0> · top link: <1></1> elevates <2></2> about <3></3> vs the rest of geolocated news in this sample.": [
+  "probe"
+ ],
+ "<0></0> · top link: <1></1> and <2></2> appear together about <3></3> more than chance.": [
+  "probe"
+ ],
+ "<0></0> · no strong links in this view.": [
+  "probe"
+ ],
+ "Resume": [
+  "probe"
+ ],
+ "End": [
+  "probe"
+ ],
+ "Loading map…": [
+  "probe"
+ ],
+ "Could not load map data. Refresh and try again.": [
+  "probe"
+ ],
+ "Classroom data is missing": [
+  "probe"
+ ],
+ "No rows for this filter.": [
+  "probe"
+ ],
+ "Day since promulgation": [
+  "probe"
+ ],
+ "Quarter": [
+  "probe"
+ ],
+ "compare": [
+  "probe"
+ ],
+ "Country compare pairs are not loaded yet. Rebuild the classroom extras export, then refresh.": [
+  "probe"
+ ],
+ "per {#}k lexicon hits": [
+  "probe"
+ ],
+ "Pair": [
+  "probe"
+ ],
+ "rows": [
+  "probe"
+ ],
+ "{#}/{#}k Δ": [
+  "probe"
+ ],
+ "Exemplars:": [
+  "probe"
+ ],
+ "Exemplars: <0></0>": [
+  "probe"
+ ],
+ "Positive Δ means <0></0> over-indexes vs <1></1>. Classroom overlay, not causal.": [
+  "probe"
+ ],
+ "United States vs Mexico": [
+  "probe"
+ ],
+ "United States vs Brazil": [
+  "probe"
+ ],
+ "Mexico vs El Salvador": [
+  "probe"
+ ],
+ "Map predicts:": [
+  "probe"
+ ],
+ "Map predicts: <0></0>": [
+  "probe"
+ ],
+ "metro": [
+  "probe"
+ ],
+ "state": [
+  "probe"
+ ],
+ "country": [
+  "probe"
+ ],
+ "map": [
+  "probe"
+ ],
+ "distinctive": [
+  "probe"
+ ],
+ "theme rates (extras)": [
+  "probe"
+ ],
+ "teaching lift vs U.S. news": [
+  "probe"
+ ],
+ "No country-level teaching edge for this FIPS (city dots are still writing location).": [
+  "probe"
+ ],
+ "anonymized exemplar": [
+  "probe"
+ ],
+ "Lift is country-level, not this city. ActionGeo is not viewership.": [
+  "probe"
+ ],
+ "Download this location (CSV)": [
+  "probe"
+ ],
+ "Download current region": [
+  "probe"
+ ],
+ "Includes": [
+  "probe"
+ ],
+ "timestamp and coverage {#}Q{#}–{#}Q{#}. Aggregates only (ActionGeo writing locations).": [
+  "probe"
+ ],
+ "U.S. states": [
+  "probe"
+ ],
+ "time": [
+  "probe"
+ ],
+ "this day": [
+  "probe"
+ ],
+ "this quarter": [
+  "probe"
+ ],
+ "year on the map": [
+  "probe"
+ ],
+ "Play the spread, or filter a teaching. Gospel, evangelio, and evangelho are the same topic: English, Spanish, and Portuguese counted together.": [
+  "probe"
+ ],
+ "English, Spanish, and Portuguese names count as one topic (gospel = evangelio = evangelho). Dots are fetched-text stories, not the full GDELT stub file.": [
+  "probe"
+ ],
+ "papal document": [
+  "probe"
+ ],
+ "theme co-occurrence": [
+  "probe"
+ ],
+ "Topics that travel together": [
+  "probe"
+ ],
+ "themes on screen": [
+  "probe"
+ ],
+ "pairs on screen": [
+  "probe"
+ ],
+ "strongest pairs": [
+  "probe"
+ ],
+ "Rows and columns are the same teachings, grouped by color. Gold cells are the pairs that share stories. Click a name to inspect it.": [
+  "probe"
+ ],
+ "Clusters are theology, mission, formation, and culture. Gold edges are the strongest pairs. Hover a node; click it to isolate neighbors.": [
+  "probe"
+ ],
+ "Hover a cell · click a teaching": [
+  "probe"
+ ],
+ "Scroll to zoom · drag to pan · click a teaching": [
+  "probe"
+ ],
+ "{#} stories": [
+  "probe"
+ ],
+ "Often named in the same news story": [
+  "probe"
+ ],
+ "{#} times": [
+  "probe"
+ ],
+ "CST / doctrina social": [
+  "probe"
+ ],
+ "conversion / discipleship": [
+  "probe"
+ ],
+ "Marian devotion": [
+  "probe"
+ ],
+ "marian devotion": [
+  "probe"
+ ],
+ "popular piety": [
+  "probe"
+ ],
+ "catholic social teaching": [
+  "probe"
+ ],
+ "mision": [
+  "probe"
+ ],
+ "oscar romero": [
+  "probe"
+ ],
+ "base communities": [
+  "probe"
+ ],
+ "kerygma": [
+  "probe"
+ ],
+ "Querida Amazonia": [
+  "probe"
+ ],
+ "querida amazonia": [
+  "probe"
+ ],
+ "evangelii gaudium": [
+  "probe"
+ ],
+ "fratelli tutti": [
+  "probe"
+ ],
+ "aparecida celam": [
+  "probe"
+ ],
+ "Havana": [
+  "probe"
+ ],
+ "New Orleans": [
+  "probe"
+ ],
+ "Port-au-Prince": [
+  "probe"
+ ],
+ "Mexico City": [
+  "probe"
+ ],
+ "Panama City": [
+  "probe"
+ ],
+ "Montreal": [
+  "probe"
+ ],
+ "Port of Spain": [
+  "probe"
+ ],
+ "Guatemala City": [
+  "probe"
+ ],
+ "Rio de Janeiro": [
+  "probe"
+ ],
+ "Asunción": [
+  "probe"
+ ],
+ "Massachusetts": [
+  "probe"
+ ],
+ "State of México": [
+  "probe"
+ ],
+ "Louisiana": [
+  "probe"
+ ],
+ "North Carolina": [
+  "probe"
+ ],
+ "South Carolina": [
+  "probe"
+ ],
+ "North Dakota": [
+  "probe"
+ ],
+ "South Dakota": [
+  "probe"
+ ],
+ "New Mexico": [
+  "probe"
+ ],
+ "New Jersey": [
+  "probe"
+ ],
+ "New Hampshire": [
+  "probe"
+ ],
+ "West Virginia": [
+  "probe"
+ ],
+ "Virginia": [
+  "probe"
+ ],
+ "Florida": [
+  "probe"
+ ],
+ "Georgia": [
+  "probe"
+ ],
+ "Oregon": [
+  "probe"
+ ],
+ "Hawaii": [
+  "probe"
+ ],
+ "Alaska": [
+  "probe"
+ ],
+ "Missouri": [
+  "probe"
+ ],
+ "Mississippi": [
+  "probe"
+ ],
+ "Tennessee": [
+  "probe"
+ ],
+ "Bahia": [
+  "probe"
+ ],
+ "Peak day {#} Jan {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Jan {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "{#} Feb": [
+  "probe"
+ ],
+ "{#} Feb {#}": [
+  "probe"
+ ],
+ "Peak day {#} Feb {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Feb {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "{#} Mar": [
+  "probe"
+ ],
+ "{#} Mar {#}": [
+  "probe"
+ ],
+ "Peak day {#} Mar {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Mar {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "Peak day {#} Apr {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Apr {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "{#} May {#}": [
+  "probe"
+ ],
+ "Peak day {#} May {#}": [
+  "probe"
+ ],
+ "Promulgated {#} May {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "Peak day {#} Jun {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Jun {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "{#} Jul": [
+  "probe"
+ ],
+ "{#} Jul {#}": [
+  "probe"
+ ],
+ "Peak day {#} Jul {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Jul {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "{#} Aug": [
+  "probe"
+ ],
+ "{#} Aug {#}": [
+  "probe"
+ ],
+ "Peak day {#} Aug {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Aug {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "{#} Sept": [
+  "probe"
+ ],
+ "{#} Sept {#}": [
+  "probe"
+ ],
+ "Peak day {#} Sept {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Sept {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "Peak day {#} Oct {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Oct {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "{#} Nov {#}": [
+  "probe"
+ ],
+ "day {#} · {#} Nov {#}": [
+  "probe"
+ ],
+ "Peak day {#} Nov {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Nov {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "{#} Dec {#}": [
+  "probe"
+ ],
+ "Peak day {#} Dec {#}": [
+  "probe"
+ ],
+ "Promulgated {#} Dec {#}: corpus starts {#}, so this is the echo we can see.": [
+  "probe"
+ ],
+ "{#} stories. From the day it was issued.": [
+  "probe"
+ ],
+ "ActionGeo is where a story was <0>written</0> into GDELT, not viewership. English, Spanish, and Portuguese names count as one teaching.": [
+  "explore.html"
+ ]
+}

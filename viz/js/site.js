@@ -22,38 +22,21 @@
 
   const footer = document.getElementById("site-footer");
   if (footer && !footer.childElementCount) {
-    fetch("../partials/footer.html")
+    fetch("../partials/footer.html", { cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error(String(res.status));
         return res.text();
       })
       .then(function (html) {
         footer.innerHTML = html;
+        if (window.VizI18n) window.VizI18n.apply(footer);
       })
       .catch(function () {});
   }
 
-  var langKey = "viz-example-lang";
-  try { window.__exampleLang = sessionStorage.getItem(langKey) || "all"; } catch (e) { window.__exampleLang = "all"; }
-  function paintLang() {
-    document.querySelectorAll("#lang-switch button").forEach(function (btn) {
-      btn.classList.toggle("is-on", btn.getAttribute("data-lang") === window.__exampleLang);
-    });
-  }
-  paintLang();
-  var langSwitch = document.getElementById("lang-switch");
-  if (langSwitch) {
-    langSwitch.addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-lang]");
-      if (!btn) return;
-      window.__exampleLang = btn.getAttribute("data-lang") || "all";
-      sessionStorage.setItem(langKey, window.__exampleLang);
-      paintLang();
-      document.querySelectorAll("[data-figures]").forEach(function (root) {
-        if (typeof window.renderFigures === "function") window.renderFigures(root);
-      });
-    });
-  }
+  document.addEventListener("viz:lang", function () {
+    if (typeof window.renderFigures === "function") window.renderFigures();
+  });
 
   document.querySelectorAll("a.cta, a.act").forEach(function (a) {
     a.addEventListener("keydown", function (e) {

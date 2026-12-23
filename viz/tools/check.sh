@@ -12,6 +12,8 @@ echo "== export lexicon CSV =="
 python3 export_lexicon_csv.py
 echo "== export education taxonomies CSV =="
 python3 export_education_taxonomies_csv.py
+echo "== build i18n dictionaries =="
+python3 i18n_build.py
 echo "== verify site =="
 python3 verify_site.py
 echo "OK"

@@ -1,0 +1,238 @@
+{
+ "<0>Normalize</0>: language ID, time bucketing (day/quarter), ActionGeo → FIPS, PII redaction.": [
+  "methods.html"
+ ],
+ "<0>Serve</0>: static classroom site: Story, Findings, Triage, Misconceptions, Label, Places, Topics, Methods, and Next.": [
+  "methods.html"
+ ],
+ "<0>Triage (Education)</0>: dual taxonomy (content + discourse) with accuracy flags; association tests feed the plain-language Triage board.": [
+  "methods.html"
+ ],
+ "A <0>lexicon</0> here is a frozen, versioned set of <1>controlled vocabulary patterns</1>: the labeling technique above, spelled out as data. Each entry is a named teaching (theme ID) plus one or more language-specific regular expressions that fire on token and phrase boundaries. Hits are binary per document span: the theme is present or not.": [
+  "methods.html"
+ ],
+ "A claim about learners needs audiences, syllabi, or interviews. This corpus has texts and a writing location. It also has no X or Facebook stream, so it cannot see Catholic talk that circulates only there.": [
+  "methods.html"
+ ],
+ "A theme hit is binary on a paragraph after a frozen regex. The reported quantity is a rate per {#} paragraphs, or lift": [
+  "methods.html"
+ ],
+ "About {#}% of excerpts score “cannot assess,” and the misunderstanding flag is far more common on doctrine than on institutional news. That fits a press that reports the Church as an event. Outlet rates are uneven too: after grouping paragraphs from the same outlet and day, radio stays low and television rises to news. The corpus does not show that media have replaced the parish as anyone’s source of faith.": [
+  "methods.html"
+ ],
+ "ActionGeo ≠ viewership": [
+  "methods.html"
+ ],
+ "Aparecida ({#}), opening: the bishops meet “in communion with all the particular churches in the Americas,” and treat Our Lady of Guadalupe as “a lesson and sign of inculturation of the faith,” not as one undifferentiated register. <0>English text</0>. CELAM’s own PDF address no longer resolves, so this is a copy of the concluding document..": [
+  "methods.html"
+ ],
+ "Association / lift": [
+  "methods.html"
+ ],
+ "Beyond lexicon geography, the Education layer labels anonymized excerpts with two orthogonal multi-label schemes: <0>what</0> media may teach before OCIA/parish formation (doctrine, CST, devotion, moral, migration/politics, mission, misunderstanding, and related types) and <1>how</1> it is said (question, news report, claim, advocacy, homily, interview, and related acts). An accuracy score ({#}–{#}) flags rows for human and Theology review. It is a listening aid for educators, not a magisterial judgment of the Church.": [
+  "methods.html"
+ ],
+ "Bipartite + undirected graphs": [
+  "methods.html"
+ ],
+ "Catholic Media of the Americas is scored with classical IR, deterministic lexicon matching, rate normalization, association measures, and graph construction, not opaque embeddings. Each technique below maps to a visible claim on Places, Topics, Findings, or Triage.": [
+  "methods.html"
+ ],
+ "Classroom & OCIA": [
+  "methods.html"
+ ],
+ "Collection is keyword-gated. The corpus is Catholic-media talk that matched the lexicon, not a sample of all news. Rates describe that gated stream.": [
+  "methods.html"
+ ],
+ "Columns include": [
+  "methods.html"
+ ],
+ "Communications make one Catholic village": [
+  "methods.html"
+ ],
+ "Connection maps": [
+  "methods.html"
+ ],
+ "Consistent with": [
+  "methods.html"
+ ],
+ "Content + discourse label cards for classroom handouts.": [
+  "methods.html"
+ ],
+ "Controlled lexicon matching": [
+  "methods.html"
+ ],
+ "Corpus coverage": [
+  "methods.html"
+ ],
+ "Coverage": [
+  "methods.html"
+ ],
+ "Cuts against": [
+  "methods.html"
+ ],
+ "Dependence": [
+  "methods.html"
+ ],
+ "Download ActionGeo aggregates on Places": [
+  "methods.html"
+ ],
+ "Download all": [
+  "explore.html",
+  "methods.html"
+ ],
+ "Download complete lexicon (CSV)": [
+  "methods.html"
+ ],
+ "Download dual taxonomies (CSV)": [
+  "methods.html"
+ ],
+ "Download this location": [
+  "methods.html"
+ ],
+ "Download view": [
+  "explore.html",
+  "methods.html"
+ ],
+ "Each card names an official text, then says whether this corpus can confirm the claim. The check is public language: writing location, lexicon hits, or triage labels. None of it is a finding about what audiences believe.": [
+  "methods.html"
+ ],
+ "Education & impact": [
+  "methods.html"
+ ],
+ "Education and impact": [
+  "methods.html"
+ ],
+ "Educators see a bipartite map of places and the teaching types they elevate, plus a theme-co-travel view. Clicking a circle or line yields a plain-language readout. Interactive figures with short EN/ES/PT vignettes sit below the lists.": [
+  "methods.html"
+ ],
+ "English, Spanish, and Portuguese surface forms collapse to one analytic teaching (e.g.": [
+  "methods.html"
+ ],
+ "Estimator": [
+  "methods.html"
+ ],
+ "Every claim is tied to a reproducible step: lexicon match → country rate → lift vs. baseline. Limits (ActionGeo, English-skewed wires) stay visible so students learn responsible computational theology, not black-box maps.": [
+  "methods.html"
+ ],
+ "Examples (illustrative)": [
+  "methods.html"
+ ],
+ "Force for good": [
+  "methods.html"
+ ],
+ "Frozen, versioned": [
+  "methods.html"
+ ],
+ "GDELT <0>ActionGeo</0> is an event-location field: where the reported action or writing desk was geocoded into the stream: often a national wire hub: <1>not</1> who read or watched the story. That is why Washington, D.C. dominates metro ranks. Places heat and city dots are therefore best read as <2>writing geography</2>, while country lifts compare theme density across ActionGeo nations under that same constraint.": [
+  "methods.html"
+ ],
+ "Geolocated IR / ActionGeo": [
+  "methods.html"
+ ],
+ "Guadalupe and Aparecida are coded as devotion tied to a place, not as a generic Marian token. Their lifts on the pre-specified map match that expectation for ActionGeo news. The match was specified before coloring the cells. The lifts do not show that the devotion is practiced.": [
+  "methods.html"
+ ],
+ "How associations are tested": [
+  "methods.html"
+ ],
+ "If media spoke one Catholic register, country×theme lifts would sit near the U.S. baseline. Mexico–Guadalupe, Brazil–Aparecida, and other pre-specified cells do not. That cuts against homogenization of <0>writing</0>. It does not test the unity of the Church, and it does not show that audiences hear different churches.": [
+  "methods.html"
+ ],
+ "In the Education triage set, institutional news is about {#}% of excerpts and doctrine about {#}%. Inside news text the institutional share is about {#}%. Radio is about {#}%. This stream covers offices and events more than creed. That does not confirm the hope that news functions as catechesis. It also does not show doctrine is absent from parishes.": [
+  "methods.html"
+ ],
+ "Inculturation and popular piety are place-marked": [
+  "methods.html"
+ ],
+ "Informal-learning triage (Education)": [
+  "methods.html"
+ ],
+ "Inquirers often meet the Church in news and digital media before a syllabus. Shareable lift charts and place panels give formation leaders evidence of <0>which</0> vocabularies already circulate in their region.": [
+  "methods.html"
+ ],
+ "John Paul II, <0>Redemptoris missio</0> ({#}), n. {#}: communications are “the first Areopagus of the modern age,” unifying humanity into a “global village,” and the Gospel has to enter the “new culture” those media create, with new languages, not only be broadcast through them. <1>Redemptoris missio</1>.": [
+  "methods.html"
+ ],
+ "Keyword-gated collection plus GDELT ActionGeo → FIPS aggregation. Coordinates mark <0>writing / event location in the stream</0>, not viewership. Metro and country layers are therefore writing geography under a shared constraint.": [
+  "methods.html"
+ ],
+ "Labels": [
+  "methods.html"
+ ],
+ "Lexicon": [
+  "methods.html"
+ ],
+ "Lexicon (definition)": [
+  "methods.html"
+ ],
+ "Lexicon matches are deterministic. Education labels and the {#}–{#} accuracy score come from a model (Jev). They queue excerpts for a theologian. They are not inter-annotator gold.": [
+  "methods.html"
+ ],
+ "Limits": [
+  "methods.html"
+ ],
+ "Limits & prototype status": [
+  "methods.html"
+ ],
+ "Matcher output is a set of theme IDs per text unit. We do <0>not</0> treat raw mention counts as belief intensity; we use them as features for rates and associations. Gold-standard human labels are planned to calibrate precision/recall.": [
+  "methods.html"
+ ],
+ "Measuring liberation, preferential option, and magisterial language as data, while redacting personal identifiers, turns Notre Dame’s mission into hemispheric evidence educators can cite, critique, and extend.": [
+  "methods.html"
+ ],
+ "Media carry the Gospel, not only the institution": [
+  "methods.html"
+ ],
+ "Methods sections": [
+  "methods.html"
+ ],
+ "Methods · How the Americas Hear the Church · Notre Dame": [
+  "methods.html"
+ ],
+ "Methods · computational techniques": [
+  "methods.html"
+ ],
+ "Network dependence (QAP)": [
+  "methods.html"
+ ],
+ "News is the densest layer ({#}–Q{#} {#}). TV, radio, and YouTube are present but thinner; a social-media (X) layer is planned. Public demo shards use the privacy pipeline above.": [
+  "methods.html"
+ ],
+ "News molds religion into its own genre": [
+  "methods.html"
+ ],
+ "Not tested": [
+  "methods.html"
+ ],
+ "Not verified": [
+  "methods.html"
+ ],
+ "Null and correction": [
+  "methods.html"
+ ],
+ "On the map:": [
+  "methods.html"
+ ],
+ "One hemispheric Catholic voice": [
+  "methods.html"
+ ],
+ "Open <0>Triage</0> for the Week-{#} listening board, or Findings’ <1>prior-knowledge panel</1>. Label cards for handouts are in the CSV download below.": [
+  "methods.html"
+ ],
+ "Open Places": [
+  "methods.html"
+ ],
+ "Paragraphs from the same outlet and day are grouped into one unit, flagged if any paragraph in the group is flagged. {#} paragraphs become about {#} groups. The news-versus-radio misunderstanding gap remains, at about {#}× rather than {#}×. Television rises to about the same rate as news. Network comparisons still use QAP.": [
+  "methods.html"
+ ],
+ "Parallel teachings": [
+  "methods.html"
+ ],
+ "Patterns are bucketed for navigation: <0>core mission & evangelization</0>, <1>pastoral formation & catechesis</1>, <2>cultural & social context</2>, and <3>theological accents</3> (magisterial, liberation / preferential option, popular piety, sacramental, inculturation, synodal).": [
+  "methods.html"
+ ],
+ "Paul VI, <0>Evangelii nuntiandi</0> ({#}), n. {#}: the first proclamation cannot do without the mass media. <1>Inter mirifica</1> ({#}), n. {#}, names the press, radio, and television as means that reach the masses. <2>Aetatis novae</2> ({#}), n. {#}: media are essential in evangelization and catechesis, alongside catechetics and popular piety. <3>Inter mirifica</3>.": [
+  "methods.html"
+ ]
+}

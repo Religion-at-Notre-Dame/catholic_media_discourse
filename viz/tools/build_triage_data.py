@@ -67,7 +67,10 @@ _ACC_LABELS = {
 }
 
 
-def _iter_judgments(corr_path: Path):
+LANGUAGES = {"en": "english", "es": "spanish", "pt": "portuguese"}
+
+
+def _iter_judgments(corr_path: Path, language: str | None = None):
     jsonl = corr_path.with_name(corr_path.name.replace("_correlations.json", ".jsonl"))
     if not jsonl.is_file():
         return
@@ -79,13 +82,15 @@ def _iter_judgments(corr_path: Path):
             rec = json.loads(line)
             if rec.get("error"):
                 continue
+            if language and (rec.get("language") or "").lower() != language:
+                continue
             yield rec
 
 
-def _accuracy_breakdown(corr_path: Path) -> list:
+def _accuracy_breakdown(corr_path: Path, language: str | None = None) -> list:
     counts = {i: 0 for i in range(5)}
     n = 0
-    for rec in _iter_judgments(corr_path):
+    for rec in _iter_judgments(corr_path, language):
         n += 1
         score = rec.get("accuracy_score")
         if score is None:
@@ -110,7 +115,7 @@ def _accuracy_breakdown(corr_path: Path) -> list:
     return rows
 
 
-def _mis_by_content(corr_path: Path) -> list:
+def _mis_by_content(corr_path: Path, language: str | None = None) -> list:
     labels = (
         "doctrine_sacrament",
         "moral_ethics",
@@ -123,7 +128,7 @@ def _mis_by_content(corr_path: Path) -> list:
     )
     cat_n = {k: 0 for k in labels}
     mis_n = {k: 0 for k in labels}
-    for rec in _iter_judgments(corr_path):
+    for rec in _iter_judgments(corr_path, language):
         cl = set(rec.get("content_labels") or [])
         flagged = "misunderstanding" in cl
         for lab in labels:
@@ -146,6 +151,63 @@ def _mis_by_content(corr_path: Path) -> list:
         )
     rows.sort(key=lambda r: -r["pct_within"])
     return rows
+
+
+def _by_language(corr_path: Path, dependence: dict) -> dict:
+    """The Misconceptions page measures again, counting one language at a time."""
+    from collections import Counter
+
+    out = {}
+    for code, language in LANGUAGES.items():
+        n = 0
+        outlets: Counter[str] = Counter()
+        outlet_hits: Counter[str] = Counter()
+        content: Counter[str] = Counter()
+        labels: Counter[str] = Counter()
+        with_mis: Counter[str] = Counter()
+        for rec in _iter_judgments(corr_path, language):
+            n += 1
+            fam = str(rec.get("family") or "")
+            cl = set(rec.get("content_labels") or [])
+            both = cl | set(rec.get("discourse_labels") or [])
+            outlets[fam] += 1
+            content.update(cl)
+            labels.update(both)
+            if "misunderstanding" in cl:
+                outlet_hits[fam] += 1
+                with_mis.update(both)
+        mis = content["misunderstanding"]
+        company = [
+            {
+                "a": "misunderstanding",
+                "b": pretty_label(lab),
+                "n": hits,
+                "lift": round(hits * n / (labels[lab] * mis), 3),
+            }
+            for lab, hits in with_mis.items()
+            if lab not in ("misunderstanding", "other_unclear", "other_mixed") and hits >= 5
+        ]
+        company.sort(key=lambda r: -r["lift"])
+        out[code] = {
+            "n": n,
+            "outlet_counts": dict(outlets),
+            "outlet_rates": [
+                {
+                    "outlet": fam,
+                    "n": outlets[fam],
+                    "hits": outlet_hits[fam],
+                    "misunderstanding": round(100 * outlet_hits[fam] / outlets[fam], 2),
+                }
+                for fam in ("news", "tv", "youtube", "radio")
+                if outlets[fam]
+            ],
+            "content_counts": dict(content),
+            "accuracy_counts": _accuracy_breakdown(corr_path, language),
+            "misunderstanding_by_content": _mis_by_content(corr_path, language),
+            "company": company,
+            "dependence": dependence.get(code) or {},
+        }
+    return out
 
 
 def _day_key(raw: str) -> str:
@@ -174,6 +236,7 @@ def _dependence_check(corr_path: Path) -> dict:
             {
                 "source": source,
                 "family": str(rec.get("family") or ""),
+                "language": str(rec.get("language") or "").lower(),
                 "labels": set(rec.get("content_labels") or []),
                 "eid": eid,
             }
@@ -230,14 +293,20 @@ def _dependence_check(corr_path: Path) -> dict:
                         outlet = source
                     assign(source, eid, f"{outlet}|{day or 'nd'}")
 
-    groups: dict[str, dict] = {}
-    for i, row in enumerate(judgments):
-        key = cluster_for.get((row["source"], row["eid"])) or f"row:{i}"
-        g = groups.get(key)
-        if g is None:
-            groups[key] = {"family": row["family"], "labels": set(row["labels"])}
-        else:
-            g["labels"].update(row["labels"])
+    def group(language: str | None = None) -> dict[str, dict]:
+        out: dict[str, dict] = {}
+        for i, row in enumerate(judgments):
+            if language and row["language"] != language:
+                continue
+            key = cluster_for.get((row["source"], row["eid"])) or f"row:{i}"
+            g = out.get(key)
+            if g is None:
+                out[key] = {"family": row["family"], "labels": set(row["labels"])}
+            else:
+                g["labels"].update(row["labels"])
+        return out
+
+    groups = group()
 
     def rates(units, label="misunderstanding"):
         out = {}
@@ -301,7 +370,16 @@ def _dependence_check(corr_path: Path) -> dict:
         )
     within.sort(key=lambda r: -r["pct_within"])
     news_radio = fisher_news_radio(clus)
+    by_language = {}
+    for code, language in LANGUAGES.items():
+        lang_groups = group(language)
+        by_language[code] = {
+            "n_paragraphs": sum(1 for r in judgments if r["language"] == language),
+            "n_clusters": len(lang_groups),
+            "misunderstanding_cluster": rates(list(lang_groups.values())),
+        }
     return {
+        "by_language": by_language,
         "n_paragraphs": len(judgments),
         "n_clusters": len(groups),
         "misunderstanding_paragraph": para,
@@ -343,6 +421,9 @@ def main() -> int:
             if n.get("type") == "content" or lid.startswith("content:"):
                 n["label"] = pretty_label(lid.split(":", 1)[-1] if ":" in lid else n.get("label"))
 
+    dependence = _dependence_check(CORR)
+    dependence_by_language = dependence.pop("by_language")
+
     out = {
         "generated": "viz/tools/build_triage_data.py",
         "stem": STEM,
@@ -355,7 +436,8 @@ def main() -> int:
         "content_counts": corr.get("content_label_counts") or {},
         "accuracy_counts": _accuracy_breakdown(CORR),
         "misunderstanding_by_content": _mis_by_content(CORR),
-        "dependence": _dependence_check(CORR),
+        "dependence": dependence,
+        "by_language": _by_language(CORR, dependence_by_language),
         "discourse_counts": corr.get("discourse_label_counts") or {},
         "types_together": pretty_rows(
             (corr.get("content_cooccur_clean_top") or corr.get("content_cooccur_top") or [])[:10]

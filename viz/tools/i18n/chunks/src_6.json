@@ -1,0 +1,376 @@
+{
+ "People learn the faith from media before OCIA": [
+  "methods.html"
+ ],
+ "Personal identifiers are redacted before anonymized shards and classroom payloads ship: techniques stay inspectable without exposing people in the source text.": [
+  "methods.html"
+ ],
+ "Pipeline shape: information retrieval and harvest → language/time/geo normalization → lexicon labeling → aggregation and association → static classroom viz. Multimodal sources (news, TV, radio, YouTube; X forthcoming) become text spans scored against a fixed multilingual lexicon; exports feed Places heat, Topics graphs, and Findings charts (": [
+  "methods.html"
+ ],
+ "Place accents, theme co-travel, language mix, and news-vs-radio contrasts use Fisher exact tests with Holm–Bonferroni correction within each family (α = {#}). On the <0>Triage</0> page those results appear as plain badges (<1>Strong</1> / <2>Clear</2> / <3>Modest</3> / <4>Unclear</4>), not star counts.": [
+  "methods.html"
+ ],
+ "Privacy pipeline": [
+  "methods.html"
+ ],
+ "Puebla, nn. {#}–{#}, names the preferential option for the poor as a sign of evangelical authenticity. Gustavo Gutiérrez, “Memoria y profecía,” <0>Revista Latinoamericana de Teología</0> (UCA), treats the option as a theological claim rooted in God’s love, not as a media count. <1>UCA text</1>.": [
+  "methods.html"
+ ],
+ "Quadratic Assignment Procedure diagnostics compare expected cultural teaching maps with observed lifts (reported in corpus network exports; QAP summary appears in the classroom header when available).": [
+  "methods.html"
+ ],
+ "Rate normalization": [
+  "methods.html"
+ ],
+ "Same Aparecida line on Guadalupe. Puebla ({#}), n. {#}, defines popular piety as beliefs, attitudes, and the expressions that manifest them, including national and local advocations. <0>Puebla</0>.": [
+  "methods.html"
+ ],
+ "Scholarly transparency": [
+  "methods.html"
+ ],
+ "Scoring uses a frozen": [
+  "methods.html"
+ ],
+ "Selection": [
+  "methods.html"
+ ],
+ "Stig Hjarvard, “Mediatization and the changing authority of religion”: news is a main source of information about religion, and journalistic genres mold what counts as a religious story. Luis Mauro Sá Martino, “Mediatization of Religion” (<0>Religions</0>, {#}), argues from Brazil that this process is uneven: Catholicism already lives on television and radio, and not every church does. <1>Martino</1> · <2>Hjarvard preprint</2>.": [
+  "methods.html"
+ ],
+ "Techniques": [
+  "methods.html"
+ ],
+ "Techniques behind the maps and graphs": [
+  "methods.html"
+ ],
+ "The liberation-theology lexicon is higher in Latin American news than in U.S. coverage, as the Story page reports. That is a keyword rate by writing location. It fits a public footprint. It does not show the option is practiced more, or that Gutiérrez caused the coverage.": [
+  "methods.html"
+ ],
+ "The list is not only mission verbs. It includes <0>papal / magisterial document titles</0> (encyclicals and exhortations such as <1>Rerum Novarum</1>, <2>Laudato Si'</2>, <3>Fratelli Tutti</3>, <4>Evangelii Gaudium</4>), <5>Catholic social teaching</5> umbrella phrases, regional and popular-piety markers (Guadalupe, Aparecida, Romero), and parallel EN/ES/PT evangelization terms. Pontiff names enter mainly through those document titles and CST phrases rather than as bare name tokens. A broader <6>collection keyword</6> gate (used to harvest media) sits beside the scoring patterns and is included in the CSV.": [
+  "methods.html"
+ ],
+ "The option for the poor leaves a public footprint": [
+  "methods.html"
+ ],
+ "The village half is what the country lifts cut against: themes do not travel as one register. The “new languages” half is why the lexicon is English, Spanish, and Portuguese as one teaching. That design follows the encyclical. It does not test whether the message has been integrated into the culture.": [
+  "methods.html"
+ ],
+ "Theme co-occurrence edges use lift": [
+  "methods.html"
+ ],
+ "Theme groups": [
+  "explore.html",
+  "methods.html"
+ ],
+ "Theme presence is reported as hits per {#} documents (or paragraphs) so large wire desks do not automatically dominate interpretation. Country teaching compares rates against a U.S. baseline.": [
+  "methods.html"
+ ],
+ "Theological claims this corpus can touch": [
+  "methods.html"
+ ],
+ "Theories": [
+  "methods.html"
+ ],
+ "This site is initial public development. Lexicon matches are high-precision patterns, not full semantic parsers; English-language wire volume still skews hemispheric totals; ActionGeo confounds “where faith is lived” with “where desks write.” Findings will deepen as gold-standard annotation, multimodal balance, and peer review land: the interface is built so those updates remain inspectable by students and pastors alike.": [
+  "methods.html"
+ ],
+ "Triage contrasts use two-sided Fisher exact tests. Holm–Bonferroni is applied inside each family (content pairs, place×type, language, outlet contrasts) at α = {#}. A star on one family is not a license to scan the others. On the labeled paragraphs, news is higher than television, YouTube, and radio. Doctrine-only excerpts are flagged far more often than institutional-only excerpts (odds ratio about {#}). Spanish is higher than English inside television and YouTube. Radio’s language gap is not significant. News is almost entirely English, and Portuguese is too small to test. “Cannot assess” is higher on television, YouTube, and radio than on news.": [
+  "methods.html"
+ ],
+ "What a hit is": [
+  "methods.html"
+ ],
+ "What tests can say": [
+  "methods.html"
+ ],
+ "What the statistics can and cannot say": [
+  "methods.html"
+ ],
+ "Where to read it": [
+  "methods.html"
+ ],
+ "Why the method matters beyond the dashboard": [
+  "methods.html"
+ ],
+ "after selecting a city / country / state. Each CSV row includes": [
+  "methods.html"
+ ],
+ "against a stated baseline (usually U.S. news). Lift above {#} means the pair is more common than independence, not that the theme is important.": [
+  "methods.html"
+ ],
+ "quarters. These are geolocated writing-location counts, not raw article text and not viewership.": [
+  "methods.html"
+ ],
+ "table (theme × language regexes) plus a papal / CST document catalog. Collection keywords are broader harvest gates, separate from binary scoring patterns.": [
+  "methods.html"
+ ],
+ "where applicable.": [
+  "methods.html"
+ ],
+ "← encyclical & exhortation titles across languages.": [
+  "methods.html"
+ ],
+ "← “liberation theology” · “teología de la liberación” · “teologia da libertação”;": [
+  "methods.html"
+ ],
+ "← “option for the poor” · “opción preferencial”;": [
+  "methods.html"
+ ],
+ "A different study": [
+  "next.html"
+ ],
+ "After this prototype": [
+  "next.html"
+ ],
+ "Ask whether anyone learned the faith from this media": [
+  "next.html"
+ ],
+ "Build a gold standard": [
+  "next.html"
+ ],
+ "Collect X": [
+  "next.html"
+ ],
+ "Model queue only": [
+  "next.html"
+ ],
+ "Next steps": [
+  "next.html"
+ ],
+ "Next steps · How the Americas Hear the Church · Notre Dame": [
+  "next.html"
+ ],
+ "Not in the corpus": [
+  "next.html"
+ ],
+ "People would label the same excerpts for content, discourse, and accuracy. Until then, the {#}–{#} score and the mild/bad cards are a review queue and classroom examples, not agreement with human annotators.": [
+  "next.html"
+ ],
+ "Still to do": [
+  "next.html"
+ ],
+ "That needs audiences or classrooms. Writing location cannot answer it.": [
+  "next.html"
+ ],
+ "The labeled set has news, television, YouTube, and radio. It does not have X. Adding that stream is what would show whether the misunderstanding pattern holds on another platform.": [
+  "next.html"
+ ],
+ "The site is a classroom reading of the corpus through {#} Q{#}. These are the steps that would change a claim on these pages.": [
+  "next.html"
+ ],
+ "Pause": [
+  "explore.html",
+  "present.html"
+ ],
+ "Play again": [
+  "present.html"
+ ],
+ "Play · How the Americas Hear the Church · Notre Dame": [
+  "present.html"
+ ],
+ "Site": [
+  "present.html"
+ ],
+ "Topic network": [
+  "present.html"
+ ],
+ ", coverage quarters, layer, FIPS, lat/lon, and counts. Not raw articles.": [
+  "explore.html"
+ ],
+ "<0></0>Cultura": [
+  "explore.html"
+ ],
+ "<0></0>Culture": [
+  "explore.html"
+ ],
+ "<0></0>Formación": [
+  "explore.html"
+ ],
+ "<0></0>Formation": [
+  "explore.html"
+ ],
+ "<0></0>Misión": [
+  "explore.html"
+ ],
+ "<0></0>Mission": [
+  "explore.html"
+ ],
+ "<0></0>RISE host Chile": [
+  "explore.html"
+ ],
+ "<0></0>Teologia": [
+  "explore.html"
+ ],
+ "<0></0>Teología": [
+  "explore.html"
+ ],
+ "<0></0>Theology": [
+  "explore.html"
+ ],
+ "<0></0>United States": [
+  "explore.html"
+ ],
+ "<0></0>rest of Americas": [
+  "explore.html"
+ ],
+ "<0>Boston</0> · United States": [
+  "explore.html"
+ ],
+ "<0>Chicago</0> · United States": [
+  "explore.html"
+ ],
+ "<0>Cincinnati</0> · United States": [
+  "explore.html"
+ ],
+ "<0>Color slice</0> = family of teaching": [
+  "explore.html"
+ ],
+ "<0>Dot</0> = one teaching (for example, <1>Laudato Si'</1> or <2>gospel</2>)": [
+  "explore.html"
+ ],
+ "<0>EN</0> Aparecida / CELAM": [
+  "explore.html"
+ ],
+ "<0>EN</0> Joy of Love": [
+  "explore.html"
+ ],
+ "<0>EN</0> Joy of the Gospel": [
+  "explore.html"
+ ],
+ "<0>EN</0> Our Lady of Guadalupe": [
+  "explore.html"
+ ],
+ "<0>EN</0> brothers and sisters all": [
+  "explore.html"
+ ],
+ "<0>EN</0> care for our common home": [
+  "explore.html"
+ ],
+ "<0>EN</0> gospel": [
+  "explore.html"
+ ],
+ "<0>EN</0> Óscar Romero": [
+  "explore.html"
+ ],
+ "<0>ES</0> Alegría del Evangelio": [
+  "explore.html"
+ ],
+ "<0>ES</0> Alegría del amor": [
+  "explore.html"
+ ],
+ "<0>ES</0> Aparecida / CELAM": [
+  "explore.html"
+ ],
+ "<0>ES</0> Hermanos todos": [
+  "explore.html"
+ ],
+ "<0>ES</0> San Romero": [
+  "explore.html"
+ ],
+ "<0>ES</0> Virgen de Guadalupe": [
+  "explore.html"
+ ],
+ "<0>ES</0> casa común": [
+  "explore.html"
+ ],
+ "<0>ES</0> evangelio": [
+  "explore.html"
+ ],
+ "<0>Fatia de cor</0> = família de ensinamento": [
+  "explore.html"
+ ],
+ "<0>Gold line</0> = two teachings that often share the same news story": [
+  "explore.html"
+ ],
+ "<0>Houston</0> · United States": [
+  "explore.html"
+ ],
+ "<0>Los Angeles</0> · United States": [
+  "explore.html"
+ ],
+ "<0>New York</0> · United States": [
+  "explore.html"
+ ],
+ "<0>PT</0> Alegria do Amor": [
+  "explore.html"
+ ],
+ "<0>PT</0> Alegria do Evangelho": [
+  "explore.html"
+ ],
+ "<0>PT</0> Nossa Senhora de Aparecida": [
+  "explore.html"
+ ],
+ "<0>PT</0> Nossa Senhora de Guadalupe": [
+  "explore.html"
+ ],
+ "<0>PT</0> São Romero": [
+  "explore.html"
+ ],
+ "<0>PT</0> Todos irmãos": [
+  "explore.html"
+ ],
+ "<0>PT</0> casa comum": [
+  "explore.html"
+ ],
+ "<0>PT</0> evangelho": [
+  "explore.html"
+ ],
+ "<0>Philadelphia</0> · United States": [
+  "explore.html"
+ ],
+ "<0>Phoenix</0> · United States": [
+  "explore.html"
+ ],
+ "<0>San Francisco</0> · United States": [
+  "explore.html"
+ ],
+ "<0>Washington, D.C.</0> · United States": [
+  "explore.html"
+ ],
+ "A JavaScript library for interactive maps": [
+  "explore.html"
+ ],
+ "A história": [
+  "explore.html"
+ ],
+ "AR{#}": [
+  "explore.html"
+ ],
+ "ActionGeo is where a story was <0>written</0> into GDELT — not viewership. English, Spanish, and Portuguese names count as one teaching.": [
+  "explore.html"
+ ],
+ "ActionGeo is writing location, not viewership: D.C. leads because wire desks geocode there. Chile (FIPS CI) is the RISE host. Click a country or city for teaching lifts.": [
+  "explore.html"
+ ],
+ "All Americas": [
+  "explore.html"
+ ],
+ "All links": [
+  "explore.html"
+ ],
+ "Amoris Laetitia": [
+  "explore.html"
+ ],
+ "Amoris Laetitia walks with Familiaris Consortio": [
+  "explore.html"
+ ],
+ "Amoris Laetitia · issued {#} Apr {#}": [
+  "explore.html"
+ ],
+ "América Latina": [
+  "explore.html"
+ ],
+ "Andes / Southern Cone": [
+  "explore.html"
+ ],
+ "Anel": [
+  "explore.html"
+ ],
+ "Anel de temas": [
+  "explore.html"
+ ],
+ "Anillo": [
+  "explore.html"
+ ]
+}

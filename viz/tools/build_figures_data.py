@@ -152,15 +152,136 @@ EXAMPLES = [
         "why": "Institutional news bulk: what learners meet first (~31.8% in the pilot).",
     },
     {
-        "id": "liberation_def",
-        "lang": "pt",
+        "id": "es_sacramentos",
+        "lang": "es",
         "text": (
-            "irmãos gêmeos, morreram por [ORGANIZATION] que foram [ORGANIZATION]. Santidade é atribuída a [PERSON] exercido a medicina sem cobrar por isso, devotados à fé. Na Igreja Católica."
+            "Los 7 sacramentos son, bautismo, confirmación, eucaristía, reconciliación o penitencia, unción de los enfermos, orden sacerdotal…"
+        ),
+        "content": ["doctrine_sacrament", "other_unclear"],
+        "discourse": ["doctrinal_claim", "factual_claim"],
+        "tags": ["taxonomy", "educator", "doctrine"],
+        "why": "Spanish catechesis on YouTube names the doctrine layer plainly.",
+    },
+    {
+        "id": "es_nicea",
+        "lang": "es",
+        "text": (
+            "El concilio de Nicea generó el nacimiento de la iglesia católica hace 1700 años. #iglesiacatólica #historia #cultura."
+        ),
+        "content": ["misunderstanding"],
+        "discourse": ["factual_claim", "other_mixed"],
+        "tags": ["educator", "misunderstanding", "doctrine"],
+        "why": "Flagged for gentle correction: a history claim that dates the Church's birth to Nicaea.",
+    },
+    {
+        "id": "es_conferencia",
+        "lang": "es",
+        "text": (
+            "“La Conferencia Episcopal Argentina Es Enemiga Del Papa Francisco\" [ORGANIZATION] - programa con [ORGANIZATION]"
+        ),
+        "content": ["misunderstanding"],
+        "discourse": ["opinion_editorial", "other_mixed"],
+        "tags": ["educator", "misunderstanding", "lang"],
+        "why": "Flagged on Spanish radio: a conflict headline that sets the bishops against the pope.",
+    },
+    {
+        "id": "es_leon",
+        "lang": "es",
+        "text": (
+            "El papa León XIV fue recibido con entusiasmo en el [LOCATION], el país con el mayor porcentaje de cristianos en Medio Oriente."
+        ),
+        "content": ["institutional_news"],
+        "discourse": ["factual_claim", "news_report"],
+        "tags": ["educator", "news", "taxonomy"],
+        "why": "Institutional news in Spanish: a papal visit reported as an event, with no teaching attached.",
+    },
+    {
+        "id": "es_descartado",
+        "lang": "es",
+        "text": (
+            "El Hijo de Dios nació descartado para decirnos que toda persona descartada es un hijo de Dios. Vino al mundo como un niño viene al mundo, débil y frágil, para que podamos acoger nuestras fragilidades con ternura."
         ),
         "content": ["moral_ethics"],
-        "discourse": ["factual_claim"],
-        "tags": ["chile", "gutierrez", "country"],
-        "why": "Gutiérrez's frame still circulates; Chile elevates this vocabulary vs U.S. news.",
+        "discourse": ["doctrinal_claim", "homily_devotional", "opinion_editorial"],
+        "tags": ["types", "cst", "gutierrez"],
+        "why": "Papal preaching on the discarded, carried as moral teaching in Spanish news.",
+    },
+    {
+        "id": "es_retos",
+        "lang": "es",
+        "text": (
+            "Hace unos años, participé de una reunión anual de [ORGANIZATION] en formación. Como parte del ejercicio de reflexión grupal, se nos pidió que meditáramos acerca de los retos pastorales presentes en los lugares donde ofrecemos ministerio…"
+        ),
+        "content": ["migration_politics", "moral_ethics"],
+        "discourse": ["opinion_editorial"],
+        "tags": ["place", "migration", "types"],
+        "why": "Migration and moral teaching travel together in a Spanish pastoral column.",
+    },
+    {
+        "id": "es_arizona",
+        "lang": "es",
+        "text": (
+            "Declaración de los Obispos de la Conferencia Católica de Arizona en oposición a la legalización de la marihuana para uso recreativo"
+        ),
+        "content": ["institutional_news", "migration_politics", "moral_ethics"],
+        "discourse": ["advocacy", "opinion_editorial", "other_mixed"],
+        "tags": ["place", "news", "types"],
+        "why": "A U.S. bishops' statement in Spanish: institutional news that carries a moral position.",
+    },
+    {
+        "id": "es_nada_te_turbe",
+        "lang": "es",
+        "text": (
+            "El Papa Francisco, con su profundo amor por la oración, recita el célebre poema de Santa Teresa de Ávila: \"Nada te turbe, nada…"
+        ),
+        "content": ["devotion_piety"],
+        "discourse": ["homily_devotional"],
+        "tags": ["place", "country", "devotion"],
+        "why": "Devotion in Spanish: Teresa of Ávila's prayer passed along through the pope.",
+    },
+    {
+        "id": "es_peru_catolico",
+        "lang": "es",
+        "text": (
+            "Canal YouTube de 'Perú Católico' donde compartimos videos formativos para formar, defender y evangelizar."
+        ),
+        "content": ["evangelization_mission"],
+        "discourse": ["factual_claim", "other_mixed"],
+        "tags": ["taxonomy", "lang", "mission", "country"],
+        "why": "Mission vocabulary in Spanish: a channel that names evangelizing as its purpose.",
+    },
+    {
+        "id": "pt_cosme_damiao",
+        "lang": "pt",
+        "text": (
+            "…irmãos gêmeos, morreram por [ORGANIZATION] que foram [ORGANIZATION] santidade é atribuída [PERSON] exercido a medicina sem cobrar por isso, devotados à fé."
+        ),
+        "content": ["devotion_piety"],
+        "discourse": ["factual_claim", "other_mixed"],
+        "tags": ["country", "devotion", "place"],
+        "why": "Saints Cosmas and Damian on Portuguese-language radio: devotion carried by a feast-day program.",
+    },
+    {
+        "id": "pt_frade",
+        "lang": "pt",
+        "text": (
+            "Neste último episódio da serie [ORGANIZATION] conversamos com o jornalista, escritor e frade dominicano [PERSON] para tratar da resistência que [ORGANIZATION] com os zelotes contra o imperio romano…"
+        ),
+        "content": ["migration_politics"],
+        "discourse": ["advocacy", "factual_claim", "other_mixed"],
+        "tags": ["place", "migration", "types", "gutierrez"],
+        "why": "A Dominican friar on Portuguese-language radio, read by the model as politics rather than doctrine.",
+    },
+    {
+        "id": "pt_maria",
+        "lang": "pt",
+        "text": (
+            "…mundo enfermo e cruel, confesso, Onde engano espiritual é comum, Por medos infundados em morrer, [ORGANIZATION] para me conduzir…"
+        ),
+        "content": [],
+        "discourse": ["homily_devotional", "question"],
+        "tags": ["taxonomy", "lang", "educator", "mission"],
+        "why": "A Portuguese radio prayer: devotional speech that the model gave no content label.",
     },
 ]
 
